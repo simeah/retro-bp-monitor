@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Pressure Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="container">
+        <header>
+            <h1>Blood Pressure Monitor</h1>
+            <p class="subtitle">Track your vitals in style</p>
+        </header>
+
+        <main>
+            <!-- Data Entry Form -->
+            <section class="card entry-form">
+                <h2>New Reading</h2>
+                <form id="bp-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeOfDay">Time of Day</label>
+                            <select id="timeOfDay" required>
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="evening">Evening</option>
+                                <option value="night">Night</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="systolic">Systolic (mmHg)</label>
+                            <input type="number" id="systolic" min="60" max="250" placeholder="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="diastolic">Diastolic (mmHg)</label>
+                            <input type="number" id="diastolic" min="40" max="150" placeholder="80" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse">Pulse (BPM)</label>
+                            <input type="number" id="pulse" min="30" max="220" placeholder="72" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Reading</button>
+                </form>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="card chart-container">
+                    <h2>Blood Pressure Over Time</h2>
+                    <canvas id="bpChart"></canvas>
+                </div>
+                <div class="card chart-container">
+                    <h2>Pulse Over Time</h2>
+                    <canvas id="pulseChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Reading History -->
+            <section class="card history-section">
+                <h2>Reading History</h2>
+                <div class="table-wrapper">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Systolic</th>
+                                <th>Diastolic</th>
+                                <th>Pulse</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- Data rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                <p id="no-data" class="no-data">No readings yet. Add your first reading above!</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Keep tracking, stay healthy!</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
